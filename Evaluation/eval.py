@@ -37,8 +37,27 @@ model.eval()
 with torch.no_grad():
     prediction = model(x_test)
 
-for i in range(10):
+for i in range(100):
     print(
         f"Actual: {y_test[i].item():.3f} | "
         f"Predicted: {prediction[i].item():.3f}"
     )
+
+errors = prediction- y_test
+
+# Mean Absolute Error
+mae = torch.mean(torch.abs(errors))
+
+# Root Mean Squared Error
+rmse = torch.sqrt(torch.mean(errors ** 2))
+
+# R² Score
+ss_res = torch.sum(errors ** 2)
+ss_tot = torch.sum((y_test - y_test.mean()) ** 2)
+
+r2 = 1 - (ss_res / ss_tot)
+
+print("\n--- MODEL EVALUATION ---")
+print(f"MAE:  {mae.item():.4f}")
+print(f"RMSE: {rmse.item():.4f}")
+print(f"R²:   {r2.item():.4f}")
