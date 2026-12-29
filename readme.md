@@ -26,7 +26,7 @@ The dataset contains eight features:
 ## Model Architecture
 
 - Input layer: 8 features
-- Hidden layers: [Add your layer sizes]
+- Hidden layers: 3
 - Output layer: 1 prediction
 - Framework: PyTorch
 - Optimizer: Adam
@@ -37,24 +37,14 @@ The dataset contains eight features:
 
 The initial experiment trains the model using the full dataset.
 
-- Epochs: [Your final epoch count]
+- Epochs: 300
 - Initial training loss: [Your initial loss]
-- Final training loss: [Your final loss]
+- Final training loss: 0.2744
 
 **Note:** This is an initial training experiment. Its predictive performance on unseen data has not yet been independently evaluated.
 
-## Project Structure
-
-```text
-california-housing/
-├── model.py
-├── README.md
-└── ...
-```
-
 ## Future Improvements
 
-- Implement a proper training/testing split.
 - Evaluate predictions on unseen data.
 - Calculate MAE, MSE and R².
 - Experiment with model architecture and hyperparameters.
