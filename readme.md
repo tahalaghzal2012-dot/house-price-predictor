@@ -63,8 +63,8 @@ The model currently achieves an R² score of approximately 0.80 on its evaluatio
 Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd House-Price-Predictor
+git clone https://github.com/tahalaghzal2012-dot/house-price-predictor
+cd house-price-predictor
 ```
 
 Install dependencies:
