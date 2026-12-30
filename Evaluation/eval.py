@@ -1,63 +1,63 @@
-import numpy as np
-import torch 
+import torch
 import torch.nn as nn
+import numpy as np
 import sys
 
-def training_data_loading():
 
-    try:
-        
-        loaded_data = np.load("Data/eval_data.npz")
-        x_test = torch.tensor(loaded_data['x'], dtype=torch.float32)
-        y_test = torch.tensor(loaded_data['y'], dtype=torch.float32)
-        std = torch.tensor(loaded_data['std'], dtype=torch.float32)
-        mean = torch.tensor(loaded_data['mean'], dtype=torch.float32)
+class EvalStep:
 
-        return x_test, y_test, std, mean
+    def __init__(self, model):
 
-    except (FileExistsError, FileNotFoundError):
-        print("Training Data's Missing...Train the model and put training data in the Data folder in the main directory")
-        sys.exit(1)
+        self.model = model
 
-x_test, y_test, std, mean = training_data_loading()
+    def DataLoader(self):
 
+        try:
 
-model = nn.Sequential(
-    nn.Linear(8, 32),
-    nn.ReLU(),
-    nn.Linear(32, 1)
-)
+            loaded_data = np.load("Data/evaluation_data.npz")
+            x_eval = torch.tensor(loaded_data['x'], dtype=torch.float32)
+            y_eval = torch.tensor(loaded_data['y'], dtype=torch.float32)
 
-model.load_state_dict(
-    torch.load("Data/brain.pth", map_location="cpu", weights_only=True)
-)
+            return x_eval, y_eval
 
-model.eval()
+        except FileNotFoundError:
+            print("Training Data's Missing...Train the model and put training data in the Data folder in the main directory")
+            sys.exit(1)
 
-with torch.no_grad():
-    prediction = model(x_test)
+    def Evaluation(self):
 
-for i in range(100):
-    print(
-        f"Actual: {y_test[i].item():.3f} | "
-        f"Predicted: {prediction[i].item():.3f}"
-    )
+        self.model.load_state_dict(
+            torch.load("Data/brain.pth", map_location="cpu", weights_only=True)
+        )
 
-errors = prediction- y_test
+        self.model.eval()
 
-# Mean Absolute Error
-mae = torch.mean(torch.abs(errors))
+        x, y= self.DataLoader()
 
-# Root Mean Squared Error
-rmse = torch.sqrt(torch.mean(errors ** 2))
+        with torch.no_grad():
+            prediction = self.model(x)
 
-# R² Score
-ss_res = torch.sum(errors ** 2)
-ss_tot = torch.sum((y_test - y_test.mean()) ** 2)
+        for i in range (100):
+            print(
+                f"Actual: {y[i].item():.3f} | "
+                f"Predicted: {prediction[i].item():.3f}"
+            )
 
-r2 = 1 - (ss_res / ss_tot)
+        errors = prediction- y
 
-print("\n--- MODEL EVALUATION ---")
-print(f"MAE:  {mae.item():.4f}")
-print(f"RMSE: {rmse.item():.4f}")
-print(f"R²:   {r2.item():.4f}")
+        # Mean Absolute Error
+        mae = torch.mean(torch.abs(errors))
+
+        # Root Mean Squared Error
+        rmse = torch.sqrt(torch.mean(errors ** 2))
+
+        # R² Score
+        ss_res = torch.sum(errors ** 2)
+        ss_tot = torch.sum((y - y.mean()) ** 2)
+
+        r2 = 1 - (ss_res / ss_tot)
+
+        print("\n--- MODEL EVALUATION ---")
+        print(f"MAE:  {mae.item():.4f}")
+        print(f"RMSE: {rmse.item():.4f}")
+        print(f"R²:   {r2.item():.4f}")

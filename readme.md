@@ -1,61 +1,134 @@
-# California Housing Price Prediction
+# House Price Predictor
 
-A machine learning project built with Python and PyTorch to predict California housing values using a neural network.
+A neural-network-based house price prediction project developed using Python and PyTorch, trained on the California Housing dataset.
 
-## About the Project
+**Current Version:** `v1.1.0`
 
-This project uses the California Housing dataset to train a neural network that predicts median house values based on eight input features.
+## Overview
 
-The model is implemented and trained independently using PyTorch.
+House Price Predictor is a machine learning application designed to predict housing prices using a neural network.
 
-## Dataset
+The project has evolved from an initial model-training experiment into a modular application with separated model, evaluation, and application logic.
 
-The dataset contains eight features:
+## Features
 
-- Median Income
-- House Age
-- Average Rooms
-- Average Bedrooms
-- Population
-- Average Occupancy
-- Latitude
-- Longitude
+- Neural network built with PyTorch.
+- Model training and evaluation.
+- Object-Oriented Programming (OOP) integration.
+- Modular multi-file architecture.
+- Model persistence using PyTorch.
+- Evaluation metrics:
+  - Mean Absolute Error (MAE)
+  - Root Mean Squared Error (RMSE)
+  - R² Score
+- Command-line application interface.
+- Centralized application management through `main.py`.
 
-**Target:** Median house value for a California block group.
+## Project Structure
 
-## Model Architecture
+```text
+House-Price-Predictor/
+│
+├── assets/
+│
+├── Data/
+│   ├── brain.pth
+│   └── evaluation_data.npz
+│
+├── Evaluation/
+│   └── eval.py
+│
+├── model/
+│   └── ai_model.py
+│
+├── .gitignore
+├── main.py
+└── README.md
+```
 
-- Input layer: 8 features
-- Hidden layers: 3
-- Output layer: 1 prediction
-- Framework: PyTorch
-- Optimizer: Adam
-- Loss function: Mean Squared Error (MSE)
-- Learning rate: 0.001
+## Model Evaluation
 
-## Training
+Current evaluation results:
 
-The initial experiment trains the model using the full dataset.
+| Metric | Result |
+|---|---:|
+| MAE | 0.3519 |
+| RMSE | 0.5165 |
+| R² | 0.7965 |
 
-- Epochs: 300
-- Initial training loss: [Your initial loss]
-- Final training loss: 0.2744
+The model currently achieves an R² score of approximately 0.80 on its evaluation dataset.
 
-**Note:** This is an initial training experiment. Its predictive performance on unseen data has not yet been independently evaluated.
+## Installation
 
-## Future Improvements
+Clone the repository:
 
-- Evaluate predictions on unseen data.
-- Calculate MAE, MSE and R².
-- Experiment with model architecture and hyperparameters.
+```bash
+git clone YOUR_REPOSITORY_URL
+cd House-Price-Predictor
+```
 
-## Technologies
+Install dependencies:
 
-- Python
-- PyTorch
-- Scikit-learn
-- NumPy
+```bash
+pip install torch numpy scikit-learn
+```
 
-## Author
+## Running the Application
 
-Created as an independent machine learning learning project.
+Execute the main application:
+
+```bash
+python main.py
+```
+
+The application currently provides three options:
+
+1. Train Model
+2. Evaluate Model
+3. Exit
+
+## Technologies Used
+
+- **Python:** Core programming language.
+- **PyTorch:** Neural network implementation and training.
+- **NumPy:** Numerical operations and data handling.
+- **Scikit-learn:** Dataset loading and data preprocessing.
+
+## Development Roadmap
+
+### Current Release: v1.1.0
+
+- Integrated application entry point.
+- Introduced OOP-based organization.
+- Separated model and evaluation components.
+- Integrated multiple modules into one application.
+- Established a more maintainable project structure.
+
+### Planned Improvements
+
+- Fix remaining application bugs.
+- Improve neural network architecture.
+- Improve prediction performance.
+- Implement custom user input.
+- Expand evaluation functionality.
+- Improve application usability.
+
+## Current Limitations
+
+- Custom user-provided house features are not yet supported.
+- The model is still undergoing development.
+- Some known application bugs remain.
+
+## Version History
+
+| Version | Description |
+|---|---|
+| v1.0.0 | Initial model and application release |
+| v1.1.0 | OOP integration, modular architecture and main application integration |
+
+---
+
+**Project Status:** Active Development
+
+**Developer:** Taha
+
