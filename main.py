@@ -36,7 +36,7 @@ try:
         print("----------------1 Train Model ---------------")
         print("----------------2 Evaluate Model ------------")
         print("----------------3 Exit ----------------------")
-        print("-----User Input is coming soon [rocket]------ ")
+        print("------User Input is coming soon :rocket:-------- ")
 
         UI = input("Insert Your Choice: ")
         if UI == "1":
@@ -58,8 +58,8 @@ try:
                     print("[bold red]Deleting Old training data...[/bold red]")
                     t.sleep(1)
                     print("Old data got deleted")
-                    t.sleep(1)
                     print("[bold green]Training start[/bolg green]")
+                    t.sleep(1)
                     brain.training()
                 elif u == "n":
                     continue
