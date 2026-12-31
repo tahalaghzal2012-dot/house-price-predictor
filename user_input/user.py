@@ -9,7 +9,10 @@ class uinput:
 
         self.model = model
         self.x = None
+
     def input(self):
+
+        time.sleep(1)
 
         MI = float(input("Insert Average Income: "))
         HA = float(input("Insert Average Household Age: "))
@@ -44,6 +47,7 @@ class uinput:
 
             price_usd = prediciton.item() * 100000
 
-        print("House price is: ", price_usd)
+        print(f"[bold greenHouse price is:   {price_usd}[/bold green]")
+        time.sleep(2)
 
 
