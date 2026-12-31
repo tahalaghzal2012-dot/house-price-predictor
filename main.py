@@ -1,5 +1,6 @@
 from model.ai_model import AIBrain
 from Evaluation.eval import EvalStep
+from user_input.user import uinput
 from rich import print
 import os
 import sys
@@ -26,6 +27,7 @@ def brain_exists() -> bool:
 
 brain = AIBrain()
 evaluation = EvalStep(brain.model)
+uin = uinput(brain.model)
 
 
 try:
@@ -35,8 +37,8 @@ try:
         print()
         print("----------------1 Train Model ---------------")
         print("----------------2 Evaluate Model ------------")
-        print("----------------3 Exit ----------------------")
-        print("------User Input is coming soon :rocket:-------- ")
+        print("----------------3 User Input----------------- ")
+        print("----------------4 Exit ----------------------")
 
         UI = input("Insert Your Choice: ")
         if UI == "1":
@@ -58,7 +60,7 @@ try:
                     print("[bold red]Deleting Old training data...[/bold red]")
                     t.sleep(1)
                     print("Old data got deleted")
-                    print("[bold green]Training start[/bolg green]")
+                    print("[bold green]Training start[/bold green]")
                     t.sleep(1)
                     brain.training()
                 elif u == "n":
@@ -80,6 +82,10 @@ try:
             evaluation.Evaluation()
 
         elif UI == "3":
+            uin.input()
+            uin.prediction()
+
+        elif UI == "4":
 
             print("Bye Bye!")
             t.sleep(1)
@@ -91,9 +97,8 @@ try:
 except KeyboardInterrupt:
     print("ctrl+c detected, cleaning up befor quitting... ")
     t.sleep(2)
-
-finally:
     sys.exit(0)
+
 
 
                 
