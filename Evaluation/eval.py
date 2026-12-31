@@ -14,14 +14,24 @@ class EvalStep:
 
         try:
 
-            loaded_data = np.load("Data/evaluation_data.npz")
-            x_eval = torch.tensor(loaded_data['x'], dtype=torch.float32)
-            y_eval = torch.tensor(loaded_data['y'], dtype=torch.float32)
+            with np.load("Data/evaluation_data.npz") as data:   
+                x = data['x']
+                y = data['y']
+                loaded_data = data
+                
+            x_eval = torch.tensor(x, dtype=torch.float32)
+            y_eval = torch.tensor(y, dtype=torch.float32)
 
             return x_eval, y_eval
 
         except FileNotFoundError:
             print("Training Data's Missing...Train the model and put training data in the Data folder in the main directory")
+            sys.exit(1)
+        except KeyError as e:
+            print(f"Missing expected array {e} in the .npz file, please delete it and retrain the model")
+            sys.exit(1)
+        except (EOFError, ValueError):
+            print("The .npz file is actually corrupted or empty, please delete it and retrain the model")
             sys.exit(1)
 
     def Evaluation(self):

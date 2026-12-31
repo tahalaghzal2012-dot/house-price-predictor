@@ -1,134 +1,106 @@
-# House Price Predictor
+# 🏠 House Price Predictor
 
-A neural-network-based house price prediction project developed using Python and PyTorch, trained on the California Housing dataset.
+**Version 1.2.0**
 
-**Current Version:** `v1.1.0`
-
-## Overview
-
-House Price Predictor is a machine learning application designed to predict housing prices using a neural network.
-
-The project has evolved from an initial model-training experiment into a modular application with separated model, evaluation, and application logic.
+A house price prediction application built with Python and PyTorch. It uses a neural network trained on housing data to estimate house prices from eight input features.
 
 ## Features
 
-- Neural network built with PyTorch.
+- Neural network powered by PyTorch.
 - Model training and evaluation.
-- Object-Oriented Programming (OOP) integration.
-- Modular multi-file architecture.
-- Model persistence using PyTorch.
-- Evaluation metrics:
-  - Mean Absolute Error (MAE)
-  - Root Mean Squared Error (RMSE)
-  - R² Score
-- Command-line application interface.
-- Centralized application management through `main.py`.
+- MAE, RMSE and R² evaluation metrics.
+- Model saving and loading.
+- Multiple AI Brains support.
+- Organized training and evaluation workflow.
+- Improved stability and bug fixes in v1.2.0.
+
+## Multiple AI Brains 🧠
+
+The project supports multiple trained AI models, called **AI Brains**.
+
+You can keep multiple trained models with different architectures or training configurations and switch between them without changing the application code.
+
+### How to switch between AI Brains
+
+1. Locate the `Data` directory.
+2. Find the AI Brain (`.pth` file) you want to use which is located in `older_models`.
+3. Replace the existing `brain.pth` with your chosen model.
+4. Rename the selected model to:
+
+   `brain.pth`
+
+5. Run the application.
+
+The application will load the model stored under the expected filename.
+
+**Important:** The selected model must be compatible with the application's expected neural network architecture, input dimensions, saved format and preprocessing. Renaming an incompatible model will not make it compatible.
 
 ## Project Structure
 
 ```text
 House-Price-Predictor/
 │
-├── assets/
-│
 ├── Data/
 │   ├── brain.pth
-│   └── evaluation_data.npz
+│   └── ...
 │
-├── Evaluation/
-│   └── eval.py
+├── older_models_storage/
+│   └── ...
 │
-├── model/
-│   └── ai_model.py
-│
-├── .gitignore
+├── ai_model.py
 ├── main.py
+├── ...
+│
 └── README.md
 ```
 
-## Model Evaluation
+*The structure above illustrates the main organization; additional modules may exist.*
 
-Current evaluation results:
+## Running the Project
 
-| Metric | Result |
-|---|---:|
-| MAE | 0.3519 |
-| RMSE | 0.5165 |
-| R² | 0.7965 |
-
-The model currently achieves an R² score of approximately 0.80 on its evaluation dataset.
-
-## Installation
-
-Clone the repository:
+Install the required dependencies:
 
 ```bash
-git clone https://github.com/tahalaghzal2012-dot/house-price-predictor
-cd house-price-predictor
+pip install torch numpy
 ```
 
-Install dependencies:
-
-```bash
-pip install torch numpy scikit-learn
-```
-
-## Running the Application
-
-Execute the main application:
+Run the application:
 
 ```bash
 python main.py
 ```
 
-The application currently provides three options:
+## Application Menu
 
-1. Train Model
-2. Evaluate Model
-3. Exit
+The application currently provides:
 
-## Technologies Used
+- **Train Model:** Train a neural network using the available training data.
+- **Evaluate Model:** Evaluate a trained AI Brain.
+- **Exit:** Close the application.
 
-- **Python:** Core programming language.
-- **PyTorch:** Neural network implementation and training.
-- **NumPy:** Numerical operations and data handling.
-- **Scikit-learn:** Dataset loading and data preprocessing.
-
-## Development Roadmap
-
-### Current Release: v1.1.0
-
-- Integrated application entry point.
-- Introduced OOP-based organization.
-- Separated model and evaluation components.
-- Integrated multiple modules into one application.
-- Established a more maintainable project structure.
-
-### Planned Improvements
-
-- Fix remaining application bugs.
-- Improve neural network architecture.
-- Improve prediction performance.
-- Implement custom user input.
-- Expand evaluation functionality.
-- Improve application usability.
-
-## Current Limitations
-
-- Custom user-provided house features are not yet supported.
-- The model is still undergoing development.
-- Some known application bugs remain.
+User-provided prediction input is planned for a future release.
 
 ## Version History
 
-| Version | Description |
-|---|---|
-| v1.0.0 | Initial model and application release |
-| v1.1.0 | OOP integration, modular architecture and main application integration |
+### v1.2.0
+- Numerous bug fixes.
+- Improved application stability.
+- Improved model loading and evaluation handling.
+- Multiple AI Brains workflow.
+- Improved file management.
+
+### Future Release
+- User input functionality.
+- Interactive house price predictions.
+
+## Technologies
+
+- Python
+- PyTorch
+- NumPy
 
 ---
 
-**Project Status:** Active Development
+**House Price Predictor**
 
-**Developer:** Taha
-
+Built with Python and PyTorch.

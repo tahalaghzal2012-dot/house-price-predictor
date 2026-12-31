@@ -12,11 +12,16 @@ class AIBrain:
     def __init__(self):
 
         self.model = nn.Sequential(
-            nn.Linear(8, 32),
+            nn.Linear(8, 20),
             nn.ReLU(),
-            nn.Linear(32, 16),
+
+            nn.Linear(20, 20),
             nn.ReLU(),
-            nn.Linear(16, 1)
+
+            nn.Linear(20, 8),
+            nn.ReLU(),
+
+            nn.Linear(8, 1),
         )
 
         self.lossfn = nn.MSELoss()

@@ -4,7 +4,17 @@ from rich import print
 import os
 import sys
 import time as t
+import pickle
+import zipfile
 runing = True
+
+
+def Datachecker():
+    if os.path.isdir("Data"):
+        pass
+    else:
+        print("Missing Data/ folder in the main directory, please recreat it with this exact name'Data'.")
+        sys.exit(1)
 
 def brain_exists() -> bool:
     base_dir = (
@@ -17,69 +27,73 @@ def brain_exists() -> bool:
 brain = AIBrain()
 evaluation = EvalStep(brain.model)
 
-while runing:
 
-    print("[bold green]Welcome to House price predictore [/bold green]")
-    print()
-    print("----------------1 Train Model ---------------")
-    print("----------------2 Evaluate Model ------------")
-    print("----------------3 Exit ----------------------")
-    print("-----User Input is coming soon [rocket]------ ")
+try:
+    while runing:
 
-    UI = input("Insert Your Choice: ")
-    if UI == "1":
+        print("[bold green]Welcome to House price predictore [/bold green]")
+        print()
+        print("----------------1 Train Model ---------------")
+        print("----------------2 Evaluate Model ------------")
+        print("----------------3 Exit ----------------------")
+        print("-----User Input is coming soon [rocket]------ ")
 
-        result_checking = brain_exists()
+        UI = input("Insert Your Choice: ")
+        if UI == "1":
 
-        if result_checking:
-            print("Are Your Sure? The Old Training Data will be permanatly removed? (y/n)")
-            u = input("Your choice: ").lower()
+            result_checking = brain_exists()
 
-            if u == "y":
+            if result_checking:
+                print("Are Your Sure? The Old Training Data will be permanatly removed? (y/n)")
+                u = input("Your choice: ").lower()
 
+                if u == "y":
+
+                    print("Training Will Start in...")
+                    for i in range(1, 6, 1):
+                        print(i)
+                        t.sleep(1)
+
+                    os.remove("Data/brain.pth")
+                    print("[bold red]Deleting Old training data...[/bold red]")
+                    t.sleep(1)
+                    print("Old data got deleted")
+                    t.sleep(1)
+                    print("[bold green]Training start[/bolg green]")
+                    brain.training()
+                elif u == "n":
+                    continue
+                else:
+                    print("Please Insert Somthing Valid..")
+                    continue
+            if not result_checking:
                 print("Training Will Start in...")
-                t.sleep(1)
-                print("5")
-                t.sleep(1)
-                print("4")
-                t.sleep(1)
-                print("3")
-                t.sleep(1)
-                print("2")
-                t.sleep(1)
+                for i in range(1,6,1):
+                    print(i)
+                    t.sleep(1)
+
                 print("1")
-                os.remove("Data/brain.pth")
                 print("Training start")
                 brain.training()
-            if u == "n":
-                continue
-        if not result_checking:
-            print("Training Will Start in...")
-            t.sleep(1)
-            print("5")
-            t.sleep(1)
-            print("4")
-            t.sleep(1)
-            print("3")
-            t.sleep(1)
-            print("2")
-            t.sleep(1)
-            print("1")
-            print("Training start")
-            brain.training()
-    elif UI == "2":
+        elif UI == "2":
+            evaluation.DataLoader()
+            evaluation.Evaluation()
 
-        evaluation.Evaluation()
+        elif UI == "3":
 
-    elif UI == "3":
+            print("Bye Bye!")
+            t.sleep(1)
+            sys.exit(0)
 
-        print("Bye Bye!")
-        t.sleep(1)
-        sys.exit(0)
+        else:
+            print("Please Insert Somthing Valid")
 
-    else:
-        print("Please Insert Somthing Valid")
+except KeyboardInterrupt:
+    print("ctrl+c detected, cleaning up befor quitting... ")
+    t.sleep(2)
 
+finally:
+    sys.exit(0)
 
 
                 
