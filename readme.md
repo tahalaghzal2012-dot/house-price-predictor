@@ -1,39 +1,76 @@
-# 🏠 House Price Predictor
+# House Price Predictor 2.2.0
 
-**Version 1.2.0**
-
-A house price prediction application built with Python and PyTorch. It uses a neural network trained on housing data to estimate house prices from eight input features.
+A machine learning project built with Python and PyTorch that trains neural networks to predict California housing values using the California Housing dataset.
 
 ## Features
 
-- Neural network powered by PyTorch.
-- Model training and evaluation.
-- MAE, RMSE and R² evaluation metrics.
-- Model saving and loading.
-- Multiple AI Brains support.
-- Organized training and evaluation workflow.
-- Improved stability and bug fixes in v1.2.0.
+- **Model Training:** Train neural networks using the California Housing dataset.
+- **Model Evaluation:** Evaluate trained models using MAE, RMSE, and R².
+- **Multiple AI Brains:** Switch between different trained models by replacing the `brain.pth` file.
+- **Model Saving:** Save trained models for future use.
+- **Model Loading:** Load previously trained models without retraining.
+- **User Input Prediction:** Enter housing-related data through the CLI and receive a price prediction.
+- **Input Processing:** Prepare and normalize user input using the training data's preprocessing parameters.
+- **CLI Interface:** Navigate the application's features through an interactive terminal menu.
 
-## Multiple AI Brains 🧠
+## Requirements
 
-The project supports multiple trained AI models, called **AI Brains**.
+- Python 3.10+
+- PyTorch
+- NumPy
+- scikit-learn
 
-You can keep multiple trained models with different architectures or training configurations and switch between them without changing the application code.
+Install dependencies:
 
-### How to switch between AI Brains
+```bash
+pip install torch numpy scikit-learn
+```
 
-1. Locate the `Data` directory.
-2. Find the AI Brain (`.pth` file) you want to use which is located in `older_models`.
-3. Replace the existing `brain.pth` with your chosen model.
-4. Rename the selected model to:
+## Installation
 
-   `brain.pth`
+Clone the repository:
 
-5. Run the application.
+```bash
+git clone https://github.com/tahalaghzal2012-dot/house-price-predictor.git
+```
 
-The application will load the model stored under the expected filename.
+Navigate into the project directory:
 
-**Important:** The selected model must be compatible with the application's expected neural network architecture, input dimensions, saved format and preprocessing. Renaming an incompatible model will not make it compatible.
+```bash
+cd house-price-predictor
+```
+
+Install the required dependencies, then run:
+
+```bash
+python main.py
+```
+
+## Multiple AI Brains
+
+The application supports different trained neural networks.
+
+To switch between models, replace the existing `brain.pth` file inside the `Data` directory with another compatible model file, keeping the filename as `brain.pth`.
+
+The replacement model must use a compatible architecture and input/output format.
+
+## User Input Prediction
+
+You can now provide housing-related data directly through the terminal.
+
+The application processes your input and passes it through the selected trained model to generate a predicted median housing value.
+
+**Important:** The model uses geographical-block statistics from the California Housing dataset. Its predictions represent estimated median house values for areas, not guaranteed prices for individual properties.
+
+## Model Evaluation
+
+The project evaluates model performance using:
+
+- **MAE:** Mean Absolute Error.
+- **RMSE:** Root Mean Squared Error.
+- **R²:** Coefficient of Determination.
+
+These metrics help measure prediction error and how well the model generalizes to evaluation data.
 
 ## Project Structure
 
@@ -44,63 +81,17 @@ House-Price-Predictor/
 │   ├── brain.pth
 │   └── ...
 │
-├── older_models_storage/
-│   └── ...
-│
-├── ai_model.py
 ├── main.py
 ├── ...
-│
 └── README.md
 ```
 
-*The structure above illustrates the main organization; additional modules may exist.*
+The exact project structure may evolve between releases.
 
-## Running the Project
+## Disclaimer
 
-Install the required dependencies:
+This project is educational and experimental. Predictions are estimates based on the California Housing dataset and should not be treated as professional real-estate valuations.
 
-```bash
-pip install torch numpy
-```
+## Author
 
-Run the application:
-
-```bash
-python main.py
-```
-
-## Application Menu
-
-The application currently provides:
-
-- **Train Model:** Train a neural network using the available training data.
-- **Evaluate Model:** Evaluate a trained AI Brain.
-- **Exit:** Close the application.
-
-User-provided prediction input is planned for a future release.
-
-## Version History
-
-### v1.2.0
-- Numerous bug fixes.
-- Improved application stability.
-- Improved model loading and evaluation handling.
-- Multiple AI Brains workflow.
-- Improved file management.
-
-### Future Release
-- User input functionality.
-- Interactive house price predictions.
-
-## Technologies
-
-- Python
-- PyTorch
-- NumPy
-
----
-
-**House Price Predictor**
-
-Built with Python and PyTorch.
+Developed by [tahalaghzal2012-dot](https://github.com/tahalaghzal2012-dot).

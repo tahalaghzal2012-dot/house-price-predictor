@@ -2,6 +2,9 @@ import torch
 import torch.nn as nn
 import numpy as np
 import sys
+import math
+
+
 
 
 class EvalStep:
@@ -51,6 +54,8 @@ class EvalStep:
             print(
                 f"Actual: {y[i].item():.3f} | "
                 f"Predicted: {prediction[i].item():.3f}"
+                f"Accuracy: {(1 - abs(prediction[i].item() - y[i].item()) / prediction[i].item()) * 100}%"
+
             )
 
         errors = prediction- y

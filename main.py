@@ -95,7 +95,7 @@ try:
             print("Please Insert Somthing Valid")
 
 except KeyboardInterrupt:
-    print("ctrl+c detected, cleaning up befor quitting... ")
+    print("/n ctrl+c detected, cleaning up befor quitting... ")
     t.sleep(2)
     sys.exit(0)
 
