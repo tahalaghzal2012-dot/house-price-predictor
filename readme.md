@@ -1,97 +1,146 @@
-# House Price Predictor 2.2.0
+# 🏠 House Price Predictor AI
 
-A machine learning project built with Python and PyTorch that trains neural networks to predict California housing values using the California Housing dataset.
+A machine-learning application built with **Python and PyTorch** that predicts California housing median values using a trained neural network.
 
-## Features
+The application supports model training, performance evaluation, interchangeable model checkpoints, and predictions through user-provided input. It is also available as a standalone Windows executable.
 
-- **Model Training:** Train neural networks using the California Housing dataset.
-- **Model Evaluation:** Evaluate trained models using MAE, RMSE, and R².
-- **Multiple AI Brains:** Switch between different trained models by replacing the `brain.pth` file.
-- **Model Saving:** Save trained models for future use.
-- **Model Loading:** Load previously trained models without retraining.
-- **User Input Prediction:** Enter housing-related data through the CLI and receive a price prediction.
-- **Input Processing:** Prepare and normalize user input using the training data's preprocessing parameters.
-- **CLI Interface:** Navigate the application's features through an interactive terminal menu.
+## 🚀 Version 2.5.0
 
-## Requirements
+### Features
 
-- Python 3.10+
-- PyTorch
-- NumPy
-- scikit-learn
+- **AI Model Training:** Train a neural network using the California Housing dataset.
+- **Model Evaluation:** Evaluate performance using:
+  - Mean Absolute Error (MAE)
+  - Root Mean Squared Error (RMSE)
+  - R² Score
+- **User Input Prediction:** Enter housing statistics and receive a predicted median value.
+- **Input Validation:** Handles invalid numerical input.
+- **Model Checkpoints:** Save and load trained neural networks.
+- **Multiple AI Models:** Switch between trained models by replacing `brain.pth` with another compatible checkpoint.
+- **Normalization System:** Stores and reuses training normalization statistics for consistent predictions.
+- **Windows Executable:** Run the application without manually launching Python.
 
-Install dependencies:
+## 🧠 How It Works
 
-```bash
-pip install torch numpy scikit-learn
-```
+The application uses a PyTorch neural network trained on the California Housing dataset.
 
-## Installation
+It takes eight input features:
 
-Clone the repository:
+1. Median Income
+2. House Age
+3. Average Rooms
+4. Average Bedrooms
+5. Population
+6. Average Occupancy
+7. Latitude
+8. Longitude
 
-```bash
-git clone https://github.com/tahalaghzal2012-dot/house-price-predictor.git
-```
+The model processes these features and predicts the median house value for the corresponding geographical block.
 
-Navigate into the project directory:
+**Important:** Predictions represent geographical-block median housing values, not guaranteed individual property selling prices.
 
-```bash
-cd house-price-predictor
-```
+## 📊 Model Evaluation
 
-Install the required dependencies, then run:
+The model is evaluated using three regression metrics:
 
-```bash
-python main.py
-```
+| Metric | Purpose |
+|---|---|
+| MAE | Average absolute prediction error |
+| RMSE | Penalizes larger prediction errors |
+| R² | Measures how much target variance the model explains |
 
-## Multiple AI Brains
+Example evaluation results:
 
-The application supports different trained neural networks.
+- MAE: `0.3361`
+- RMSE: `0.5035`
+- R²: `0.8065`
 
-To switch between models, replace the existing `brain.pth` file inside the `Data` directory with another compatible model file, keeping the filename as `brain.pth`.
+These are example results from a previous evaluation run. Actual performance depends on the trained checkpoint and evaluation data.
 
-The replacement model must use a compatible architecture and input/output format.
-
-## User Input Prediction
-
-You can now provide housing-related data directly through the terminal.
-
-The application processes your input and passes it through the selected trained model to generate a predicted median housing value.
-
-**Important:** The model uses geographical-block statistics from the California Housing dataset. Its predictions represent estimated median house values for areas, not guaranteed prices for individual properties.
-
-## Model Evaluation
-
-The project evaluates model performance using:
-
-- **MAE:** Mean Absolute Error.
-- **RMSE:** Root Mean Squared Error.
-- **R²:** Coefficient of Determination.
-
-These metrics help measure prediction error and how well the model generalizes to evaluation data.
-
-## Project Structure
+## 📁 Project Structure
 
 ```text
 House-Price-Predictor/
 │
 ├── Data/
 │   ├── brain.pth
-│   └── ...
+│   └── normalization.pth
+│
+├── user_input/
+│   └── user.py
+│
+├── assets/
+│   └── app_icon.ico
 │
 ├── main.py
-├── ...
+├── requirements.txt
 └── README.md
 ```
 
-The exact project structure may evolve between releases.
+The packaged release also includes the Windows executable.
 
-## Disclaimer
+## 🔄 Switching AI Models
 
-This project is educational and experimental. Predictions are estimates based on the California Housing dataset and should not be treated as professional real-estate valuations.
+The application supports interchangeable trained model checkpoints.
 
-## Author
+To switch models:
 
-Developed by [tahalaghzal2012-dot](https://github.com/tahalaghzal2012-dot).
+1. Locate the `Data` directory.
+2. Replace `brain.pth` with another compatible trained model checkpoint.
+3. Keep the filename exactly as `brain.pth`.
+4. Launch the application again.
+
+**Note:** The checkpoint must match the model architecture. Its normalization statistics must also correspond to the training data used for that model.
+
+## 💻 Installation
+
+### Option 1: Windows Executable
+
+1. Download the Windows release.
+2. Extract the downloaded archive.
+3. Keep the `Data` directory alongside the executable.
+4. Run `HousePricePredictor.exe`.
+
+No separate Python installation is required.
+
+### Option 2: Run from Source
+
+Clone the repository:
+
+```bash
+git clone YOUR_REPOSITORY_URL
+cd House-Price-Predictor
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Launch:
+
+```bash
+python main.py
+```
+
+## 🛠️ Technologies
+
+- Python
+- PyTorch
+- NumPy
+- Scikit-learn
+- Rich
+- PyInstaller
+
+## ⚠️ Disclaimer
+
+This project is an educational machine-learning application.
+
+Predictions are estimates based on the California Housing dataset. They should not be treated as professional property valuations or financial advice.
+
+## 📌 Version
+
+**Current Version: 2.5.0**
+
+Developed as a personal machine-learning project.

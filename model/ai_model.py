@@ -44,6 +44,12 @@ class AIBrain:
         mean = x_train.mean(dim=0)
         std = x_train.std(dim=0)
 
+
+        torch.save({
+         "mean": mean,
+         "std": std
+        }, "Data/normalization.pth")
+
         x_train = (x_train - mean) / std
         x_eval = (x_eval - mean) / std
 

@@ -80,7 +80,7 @@ try:
         elif UI == "2":
             evaluation.DataLoader()
             evaluation.Evaluation()
-
+            
         elif UI == "3":
             uin.input()
             uin.prediction()
@@ -95,7 +95,9 @@ try:
             print("Please Insert Somthing Valid")
 
 except KeyboardInterrupt:
-    print("/n ctrl+c detected, cleaning up befor quitting... ")
+    print()
+    print()
+    print("[bold red]ctrl+c detected, cleaning up befor quitting...[/bold red] ")
     t.sleep(2)
     sys.exit(0)
 
