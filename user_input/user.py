@@ -14,26 +14,24 @@ class uinput:
     def input(self):
 
         stats = torch.load(
-             "Data/normalization.pth",
-             map_location="cpu",
-             weights_only=True
+            "Data/normalization.pth", map_location="cpu", weights_only=True
         )
 
-        mean = stats['mean']
-        std = stats['std']
+        mean = stats["mean"]
+        std = stats["std"]
 
         time.sleep(1)
 
         prompts = [
-        "Insert Average Income: ",
-        "Insert Average Household Age: ",
-        "Insert Average Rooms: ",
-        "Insert Average Bedrooms: ",
-        "Total Population of the block: ",
-        "Average people living per household: ",
-        "Insert block Latitude: ",
-        "Insert block Longitude: "
-         ]
+            "Insert Average Income: ",
+            "Insert Average Household Age: ",
+            "Insert Average Rooms: ",
+            "Insert Average Bedrooms: ",
+            "Total Population of the block: ",
+            "Average people living per household: ",
+            "Insert block Latitude: ",
+            "Insert block Longitude: ",
+        ]
 
         values = []
 
@@ -49,12 +47,7 @@ class uinput:
 
         array2tensor = (array2tensor - mean.numpy()) / std.numpy()
 
-        self.x = torch.tensor(
-            array2tensor,
-            dtype=torch.float32
-        ).unsqueeze(0)
-        
-
+        self.x = torch.tensor(array2tensor, dtype=torch.float32).unsqueeze(0)
 
     def prediction(self):
 
@@ -63,8 +56,8 @@ class uinput:
             return
 
         self.model.load_state_dict(
-                torch.load("Data/brain.pth", map_location="cpu", weights_only=True)
-            )
+            torch.load("Data/brain.pth", map_location="cpu", weights_only=True)
+        )
 
         self.model.eval()
 
@@ -76,5 +69,3 @@ class uinput:
 
         print(f"House price is:  [bold green]{price_usd:.6f}$[/bold green]")
         time.sleep(2)
-
-

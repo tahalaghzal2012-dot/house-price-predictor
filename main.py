@@ -5,8 +5,7 @@ from rich import print
 import os
 import sys
 import time as t
-import pickle
-import zipfile
+
 runing = True
 
 
@@ -14,8 +13,11 @@ def Datachecker():
     if os.path.isdir("Data"):
         pass
     else:
-        print("Missing Data/ folder in the main directory, please recreat it with this exact name'Data'.")
+        print(
+            "Missing Data/ folder in the main directory, please recreat it with this exact name'Data'."
+        )
         sys.exit(1)
+
 
 def brain_exists() -> bool:
     base_dir = (
@@ -24,6 +26,7 @@ def brain_exists() -> bool:
         else os.path.dirname(os.path.abspath(__file__))
     )
     return os.path.isfile(os.path.join(base_dir, "Data", "brain.pth"))
+
 
 brain = AIBrain()
 evaluation = EvalStep(brain.model)
@@ -46,7 +49,9 @@ try:
             result_checking = brain_exists()
 
             if result_checking:
-                print("Are Your Sure? The Old Training Data will be permanatly removed? (y/n)")
+                print(
+                    "Are Your Sure? The Old Training Data will be permanatly removed? (y/n)"
+                )
                 u = input("Your choice: ").lower()
 
                 if u == "y":
@@ -70,7 +75,7 @@ try:
                     continue
             if not result_checking:
                 print("Training Will Start in...")
-                for i in range(1,6,1):
+                for i in range(1, 6, 1):
                     print(i)
                     t.sleep(1)
 
@@ -80,7 +85,7 @@ try:
         elif UI == "2":
             evaluation.DataLoader()
             evaluation.Evaluation()
-            
+
         elif UI == "3":
             uin.input()
             uin.prediction()
@@ -100,7 +105,3 @@ except KeyboardInterrupt:
     print("[bold red]ctrl+c detected, cleaning up befor quitting...[/bold red] ")
     t.sleep(2)
     sys.exit(0)
-
-
-
-                
